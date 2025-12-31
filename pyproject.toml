@@ -1,0 +1,21 @@
+[tool.black]
+line-length = 88
+target-version = ["py311"]
+
+[tool.isort]
+profile = "black"
+line_length = 88
+known_first_party = ["domain","application","interface_adapters","infrastructure"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 88
+select = ["E","F","I","B","C4","UP"]
+ignore = ["E501"]
+
+[tool.mypy]
+plugins = ["mypy_django_plugin.main", "mypy_drf_plugin.main"]
+ignore_missing_imports = true
+
+[tool.django-stubs]
+django_settings_module = "infrastructure.core.core.settings"
