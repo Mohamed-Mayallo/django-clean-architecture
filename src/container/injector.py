@@ -1,8 +1,8 @@
-from injector import Injector, Module, provider, singleton
-from domain.repositories.task_repository import TaskRepository
-from persistence.repositories.task_repository_django import DjangoTaskRepository
-from application.usecases.create_task import CreateTask
 from application.usecases.complete_task import CompleteTask
+from application.usecases.create_task import CreateTask
+from domain.repositories.task_repository import TaskRepository
+from injector import Injector, Module, provider, singleton
+from persistence.repositories.task_repository_django import DjangoTaskRepository
 
 
 class AppModule(Module):

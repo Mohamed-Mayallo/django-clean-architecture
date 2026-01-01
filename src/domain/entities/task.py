@@ -1,5 +1,6 @@
 from dataclasses import dataclass, replace
 from uuid import UUID
+
 from domain.exceptions.task_exceptions import TaskAlreadyCompleted
 
 

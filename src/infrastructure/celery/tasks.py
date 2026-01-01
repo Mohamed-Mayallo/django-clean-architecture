@@ -1,5 +1,6 @@
-from celery import shared_task
 from uuid import UUID
+
+from celery import shared_task
 from container.injector import injector
 from domain.repositories.task_repository import TaskRepository
 

@@ -15,14 +15,12 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 
+from adapters.task_controller import CompleteTaskView, TaskView
 from django.contrib import admin
 from django.urls import path
-from adapters.task_controller import TaskView, CompleteTaskView
 
 urlpatterns = [
     path("admin/", admin.site.urls),
-
     path("tasks/", TaskView.as_view(), name="create_task"),
-    path("tasks/<str:task_id>/complete/",
-         CompleteTaskView.as_view(), name="complete_task"),
+    path("tasks/<str:task_id>/complete/", CompleteTaskView.as_view(), name="complete_task"),
 ]

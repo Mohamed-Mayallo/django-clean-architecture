@@ -1,10 +1,11 @@
 from uuid import UUID
+
 from domain.entities.task import Task
+
 from persistence.models.task import TaskModel
 
 
 class DjangoTaskRepository:
-
     def get(self, task_id: UUID) -> Task | None:
         obj = TaskModel.objects.filter(id=task_id).first()
         if not obj:
