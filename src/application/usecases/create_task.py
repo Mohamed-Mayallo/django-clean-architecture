@@ -1,9 +1,8 @@
 from uuid import uuid4
 
+from application.dtos.create_task_dto import CreateTaskDTO
 from domain.entities.task import Task
 from domain.repositories.task_repository import TaskRepository
-
-from application.dtos.create_task_dto import CreateTaskDTO
 
 
 class CreateTask:

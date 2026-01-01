@@ -5,26 +5,27 @@ repos:
     hooks:
       - id: black
         language_version: python3.14
-#   - repo: https://github.com/PyCQA/isort
-#     rev: 5.13.2
-#     hooks:
-#       - id: isort
-#         args: ["--profile", "black"]
 
-#   # --- Fast linter (auto-fix where possible) ---
-#   - repo: https://github.com/astral-sh/ruff-pre-commit
-#     rev: v0.1.13
-#     hooks:
-#       - id: ruff
-#         args: ["--fix"]
+  - repo: https://github.com/PyCQA/isort
+    rev: 5.13.2
+    hooks:
+      - id: isort
+        args: ["--profile", "black"]
 
-#   # --- Type checking (no auto-fix, gatekeeper) ---
-#   - repo: https://github.com/pre-commit/mirrors-mypy
-#     rev: v1.8.0
-#     hooks:
-#       - id: mypy
-#         additional_dependencies:
-#           - django-stubs
-#           - djangorestframework-stubs
-#           - pydantic
-#           - injector
+  # --- Fast linter (auto-fix where possible) ---
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.1.13
+    hooks:
+      - id: ruff
+        args: ["--fix"]
+
+  # --- Type checking (no auto-fix, gatekeeper) ---
+  - repo: local
+    hooks:
+      - id: mypy
+        name: mypy
+        entry: powershell -Command "$env:PYTHONPATH='src'; .venv/Scripts/mypy --config-file=mypy.ini"
+        language: system
+        types: [python]
+        pass_filenames: false
+        always_run: true

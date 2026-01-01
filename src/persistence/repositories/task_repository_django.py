@@ -1,7 +1,6 @@
 from uuid import UUID
 
 from domain.entities.task import Task
-
 from persistence.models.task import TaskModel
 
 

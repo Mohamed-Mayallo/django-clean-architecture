@@ -1,15 +1,16 @@
 from uuid import UUID
 
-from application.dtos.create_task_dto import CreateTaskDTO
-from application.dtos.task_response_dto import TaskResponseDTO
-from application.usecases.complete_task import CompleteTask
-from application.usecases.create_task import CreateTask
-from container.injector import injector
 from pydantic import ValidationError
 from rest_framework import status
 from rest_framework.request import Request
 from rest_framework.response import Response
 from rest_framework.views import APIView
+
+from application.dtos.create_task_dto import CreateTaskDTO
+from application.dtos.task_response_dto import TaskResponseDTO
+from application.usecases.complete_task import CompleteTask
+from application.usecases.create_task import CreateTask
+from container.injector import injector
 
 
 class TaskView(APIView):
